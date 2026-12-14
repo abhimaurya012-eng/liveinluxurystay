@@ -1,69 +1,219 @@
-import Image from "next/image";
+import Link from "next/link";
+import { CheckCircle2, Quote, ArrowRight } from "lucide-react";
+import CheckAvailabilityBar from "@/components/CheckAvailabilityBar";
+import LovedHomesCarousel from "@/components/LovedHomesCarousel";
+import VillaLocationSlider from "@/components/VillaLocationSlider";
+import VideoCarousel from "@/components/VideoCarousel";
+import AutoHorizontalSlider from "@/components/AutoHorizontalSlider";
+import {
+  PLACES,
+  VILLAS,
+  TESTIMONIALS,
+  CLIENT_DIARIES,
+  GALLERIES,
+} from "@/data/seedData";
 
-export default function Home() {
+export default function HomePage() {
+  const locationsWithVillas = PLACES.map((place) => ({
+    place,
+    villas: VILLAS.filter(
+      (v) => v.location.toLowerCase() === place.slug.toLowerCase()
+    ),
+  })).filter((group) => group.villas.length > 0);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div>
+      {/* 1. Search Banner with Background Image */}
+      <section className="relative w-full py-4 sm:py-10 flex items-center justify-center overflow-hidden bg-neutral-900">
+        <img
+          src="/storage/banners/dsc00577-scaled.webp"
+          alt="Live In Luxury Villas"
+          className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+        <div className="absolute inset-0 bg-black/35" />
+        <CheckAvailabilityBar />
+      </section>
+
+      {/* 2. Most Loved Homes in Maharashtra (Airbnb-style Slider) */}
+      <LovedHomesCarousel />
+
+      {/* 4. Discover Our Villas — Per-Location Single-Row Sliders */}
+      <section className="py-16 sm:py-20 bg-[#faf7f2]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+            <div>
+              <span className="inline-block px-3.5 py-1 rounded-full bg-orange-100/80 text-[#ff7000] text-[11px] font-bold uppercase tracking-[0.2em]">
+                Handpicked Luxury Stays
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 mt-3">
+                Discover Our Villas
+              </h2>
+            </div>
+            <Link
+              href="/rooms"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-[#d7cfc8] hover:border-[#ff7000] text-sm font-bold text-neutral-900 hover:text-[#ff7000] transition shadow-xs shrink-0 self-start md:self-auto"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              View All {VILLAS.length} Villas <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {locationsWithVillas.map(({ place, villas }) => (
+            <VillaLocationSlider
+              key={place.slug}
+              locationName={
+                place.name.charAt(0) + place.name.slice(1).toLowerCase()
+              }
+              locationSlug={place.slug}
+              villas={villas}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          ))}
         </div>
-      </main>
+      </section>
+
+      {/* 5. Video Carousel */}
+      <VideoCarousel />
+
+      {/* 6. Testimonials (Horizontal Auto-Slider) */}
+      <AutoHorizontalSlider
+        eyebrow="Testimonials"
+        title="What Our Clients Say"
+        bgClass="bg-white"
+      >
+        {TESTIMONIALS.map((t) => (
+          <div
+            key={t.id}
+            className="shrink-0 w-[82%] sm:w-[48%] lg:w-[31.5%] snap-start bg-[#f7f5f1] rounded-2xl p-6 border border-[#d7cfc8]/40 flex flex-col justify-between"
+          >
+            <div>
+              <Quote className="w-7 h-7 text-[#ff7000]/40 mb-3" />
+              <p className="text-sm text-neutral-700 leading-relaxed">{t.quote}</p>
+            </div>
+            <div className="mt-6 flex items-center gap-3">
+              <img
+                src={t.image}
+                alt={t.name}
+                className="w-11 h-11 rounded-full object-cover border border-[#ff7000]/30"
+              />
+              <div>
+                <h4 className="text-sm font-bold text-neutral-900">{t.name}</h4>
+                <p className="text-xs text-neutral-500">{t.role}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </AutoHorizontalSlider>
+
+      {/* 7. Client Diaries (Horizontal Auto-Slider) */}
+      <AutoHorizontalSlider
+        eyebrow="Memories"
+        title="Client Diaries"
+        dark
+        bgClass="bg-neutral-900"
+      >
+        {CLIENT_DIARIES.map((item) => (
+          <div
+            key={item.id}
+            className="shrink-0 w-[64%] sm:w-[40%] lg:w-[27%] snap-start relative rounded-2xl overflow-hidden aspect-[4/5] group"
+          >
+            <img
+              src={item.image}
+              alt={item.name}
+              className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4 text-white">
+              <p className="text-sm font-bold">{item.name}</p>
+              <p className="text-xs text-[#ff7000]">{item.tag}</p>
+            </div>
+          </div>
+        ))}
+      </AutoHorizontalSlider>
+
+      {/* 8. Galleries (Horizontal Auto-Slider) */}
+      <AutoHorizontalSlider
+        eyebrow="Curated Experiences"
+        title="Our Gallery"
+        bgClass="bg-white"
+        rightSlot={
+          <Link
+            href="/galleries"
+            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#ff7000] hover:text-[#e66500]"
+          >
+            Explore All <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        }
+      >
+        {GALLERIES.map((g) => (
+          <Link
+            key={g.id}
+            href="/galleries"
+            className="shrink-0 w-[80%] sm:w-[46%] lg:w-[31.5%] snap-start group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-md"
+          >
+            <img
+              src={g.image}
+              alt={g.title}
+              className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 text-white">
+              <h3 className="text-lg font-bold">{g.title}</h3>
+              <p className="text-xs text-neutral-200 mt-1 line-clamp-2">{g.description}</p>
+            </div>
+          </Link>
+        ))}
+      </AutoHorizontalSlider>
+
+      {/* 9. About Us */}
+      <section className="py-16 sm:py-20 bg-[#fff5eb]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-2 gap-4">
+            <img
+              src="/storage/general/dsc09587.jpg"
+              alt="Live In Luxury Villa"
+              className="rounded-2xl object-cover w-full h-72 sm:h-80 shadow-md"
+            />
+            <img
+              src="/storage/general/dsc00460.jpg"
+              alt="Luxury Poolside"
+              className="rounded-2xl object-cover w-full h-72 sm:h-80 shadow-md mt-8"
+            />
+          </div>
+
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ff7000]">
+              About Us
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 mt-2">
+              About Live In Luxury
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-neutral-600 leading-relaxed">
+              Live In Luxury is a premium villa stay brand offering handpicked aesthetic and luxury
+              villas in prime locations. We believe that a perfect vacation is a blend of comfort,
+              style, and unforgettable experiences—and that’s exactly what we offer.
+            </p>
+
+            <ul className="mt-6 space-y-3">
+              {[
+                "Beautiful, Aesthetic & Well-Designed Interiors",
+                "Excellent Hospitality & Dedicated Caretakers",
+                "Great Pool & Outdoor Celebration Vibes",
+              ].map((point) => (
+                <li key={point} className="flex items-center gap-3 text-sm font-medium text-neutral-800">
+                  <CheckCircle2 className="w-5 h-5 text-[#ff7000] shrink-0" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+
+            <Link
+              href="/about-us"
+              className="mt-8 inline-block px-7 py-3.5 rounded-full bg-[#ff7000] hover:bg-[#e66500] text-white text-xs font-bold uppercase tracking-wider transition"
+            >
+              Discover More
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

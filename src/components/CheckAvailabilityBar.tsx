@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Calendar, MapPin, Users, Search, X, SlidersHorizontal, Minus, Plus } from "lucide-react";
 import { PLACES } from "@/data/seedData";
 
@@ -12,6 +13,22 @@ export default function CheckAvailabilityBar() {
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState(4);
   const [mobileModalOpen, setMobileModalOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (mobileModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileModalOpen]);
 
   const navigateWithFilters = () => {
     const params = new URLSearchParams();
@@ -134,137 +151,145 @@ export default function CheckAvailabilityBar() {
         </span>
       </button>
 
-      {/* Mobile Pop-up Modal */}
-      {mobileModalOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
-            {/* Modal Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-100">
-              <h3 className="text-base font-bold text-neutral-900">Search Luxury Villas</h3>
-              <button
-                type="button"
-                onClick={() => setMobileModalOpen(false)}
-                aria-label="Close Search"
-                className="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-700"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+      {/* Mobile Pop-up Modal (Centered + Scroll Locked) */}
+      {mounted &&
+        mobileModalOpen &&
+        createPortal(
+          <div
+            className="lg:hidden fixed inset-0 z-[9999] bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 touch-none"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setMobileModalOpen(false);
+            }}
+          >
+            <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden touch-auto">
+              {/* Modal Header */}
+              <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-100">
+                <h3 className="text-base font-bold text-neutral-900">Search Luxury Villas</h3>
+                <button
+                  type="button"
+                  onClick={() => setMobileModalOpen(false)}
+                  aria-label="Close Search"
+                  className="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-700"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
 
-            {/* Modal Body */}
-            <form onSubmit={handleSubmit} className="p-5 space-y-5 max-h-[78vh] overflow-y-auto">
-              {/* Location Category Pills */}
-              <div>
-                <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#ff7000]" />
-                  Where to?
-                </label>
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setLocation("")}
-                    className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition ${location === ""
-                      ? "bg-[#ff7000] text-white border-[#ff7000]"
-                      : "bg-white text-neutral-700 border-neutral-200"
-                      }`}
-                  >
-                    All Locations
-                  </button>
-                  {PLACES.map((p) => (
+              {/* Modal Body */}
+              <form onSubmit={handleSubmit} className="p-5 space-y-5 max-h-[78vh] overflow-y-auto">
+                {/* Location Category Pills */}
+                <div>
+                  <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#ff7000]" />
+                    Where to?
+                  </label>
+                  <div className="flex flex-wrap gap-2">
                     <button
-                      key={p.slug}
                       type="button"
-                      onClick={() => setLocation(p.slug)}
-                      className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition ${location === p.slug
+                      onClick={() => setLocation("")}
+                      className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition ${location === ""
                         ? "bg-[#ff7000] text-white border-[#ff7000]"
                         : "bg-white text-neutral-700 border-neutral-200"
                         }`}
                     >
-                      {p.name}
+                      All Locations
                     </button>
-                  ))}
+                    {PLACES.map((p) => (
+                      <button
+                        key={p.slug}
+                        type="button"
+                        onClick={() => setLocation(p.slug)}
+                        className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition ${location === p.slug
+                          ? "bg-[#ff7000] text-white border-[#ff7000]"
+                          : "bg-white text-neutral-700 border-neutral-200"
+                          }`}
+                      >
+                        {p.name}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              {/* Dates */}
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#ff7000]" />
-                    Check In
-                  </label>
-                  <input
-                    type="date"
-                    value={checkIn}
-                    onChange={(e) => setCheckIn(e.target.value)}
-                    className="w-full h-11 px-3 rounded-xl border border-[#d7cfc8] text-xs text-neutral-800 focus:outline-none focus:border-[#ff7000]"
-                  />
+                {/* Dates */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                      <Calendar className="w-3.5 h-3.5 text-[#ff7000]" />
+                      Check In
+                    </label>
+                    <input
+                      type="date"
+                      value={checkIn}
+                      onChange={(e) => setCheckIn(e.target.value)}
+                      className="w-full h-11 px-3 rounded-xl border border-[#d7cfc8] text-xs text-neutral-800 focus:outline-none focus:border-[#ff7000]"
+                    />
+                  </div>
+                  <div>
+                    <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                      <Calendar className="w-3.5 h-3.5 text-[#ff7000]" />
+                      Check Out
+                    </label>
+                    <input
+                      type="date"
+                      value={checkOut}
+                      onChange={(e) => setCheckOut(e.target.value)}
+                      className="w-full h-11 px-3 rounded-xl border border-[#d7cfc8] text-xs text-neutral-800 focus:outline-none focus:border-[#ff7000]"
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#ff7000]" />
-                    Check Out
-                  </label>
-                  <input
-                    type="date"
-                    value={checkOut}
-                    onChange={(e) => setCheckOut(e.target.value)}
-                    className="w-full h-11 px-3 rounded-xl border border-[#d7cfc8] text-xs text-neutral-800 focus:outline-none focus:border-[#ff7000]"
-                  />
-                </div>
-              </div>
 
-              {/* Guests Stepper */}
-              <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#f7f5f1] border border-[#d7cfc8]/50">
-                <div>
-                  <p className="text-sm font-bold text-neutral-900 flex items-center gap-1.5">
-                    <Users className="w-4 h-4 text-[#ff7000]" />
-                    Guests
-                  </p>
-                  <p className="text-xs text-neutral-500">Adults &amp; children</p>
+                {/* Guests Stepper */}
+                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#f7f5f1] border border-[#d7cfc8]/50">
+                  <div>
+                    <p className="text-sm font-bold text-neutral-900 flex items-center gap-1.5">
+                      <Users className="w-4 h-4 text-[#ff7000]" />
+                      Guests
+                    </p>
+                    <p className="text-xs text-neutral-500">Adults &amp; children</p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                      aria-label="Decrease guests"
+                      className="w-8 h-8 rounded-full bg-white border border-neutral-300 flex items-center justify-center text-neutral-800"
+                    >
+                      <Minus className="w-3.5 h-3.5" />
+                    </button>
+                    <span className="text-sm font-bold w-6 text-center">{guests}</span>
+                    <button
+                      type="button"
+                      onClick={() => setGuests((g) => Math.min(20, g + 1))}
+                      aria-label="Increase guests"
+                      className="w-8 h-8 rounded-full bg-white border border-neutral-300 flex items-center justify-center text-neutral-800"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
+
+                {/* Modal Footer */}
+                <div className="pt-2 flex items-center justify-between gap-3 border-t border-neutral-100">
                   <button
                     type="button"
-                    onClick={() => setGuests((g) => Math.max(1, g - 1))}
-                    aria-label="Decrease guests"
-                    className="w-8 h-8 rounded-full bg-white border border-neutral-300 flex items-center justify-center text-neutral-800"
+                    onClick={handleClear}
+                    className="text-xs font-semibold underline text-neutral-600"
                   >
-                    <Minus className="w-3.5 h-3.5" />
+                    Clear all
                   </button>
-                  <span className="text-sm font-bold w-6 text-center">{guests}</span>
                   <button
-                    type="button"
-                    onClick={() => setGuests((g) => Math.min(20, g + 1))}
-                    aria-label="Increase guests"
-                    className="w-8 h-8 rounded-full bg-white border border-neutral-300 flex items-center justify-center text-neutral-800"
+                    type="submit"
+                    className="flex-1 h-11 rounded-full bg-[#ff7000] hover:bg-[#e66500] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition"
                   >
-                    <Plus className="w-3.5 h-3.5" />
+                    <Search className="w-4 h-4" />
+                    Search Villas
                   </button>
                 </div>
-              </div>
-
-              {/* Modal Footer */}
-              <div className="pt-2 flex items-center justify-between gap-3 border-t border-neutral-100">
-                <button
-                  type="button"
-                  onClick={handleClear}
-                  className="text-xs font-semibold underline text-neutral-600"
-                >
-                  Clear all
-                </button>
-                <button
-                  type="submit"
-                  className="flex-1 h-11 rounded-full bg-[#ff7000] hover:bg-[#e66500] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition"
-                >
-                  <Search className="w-4 h-4" />
-                  Search Villas
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+              </form>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

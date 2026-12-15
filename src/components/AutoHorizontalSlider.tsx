@@ -8,7 +8,7 @@ interface AutoHorizontalSliderProps {
   title: string;
   dark?: boolean;
   bgClass?: string;
-  rightSlot?: React.ReactNode;
+  bottomSlot?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -17,7 +17,7 @@ export default function AutoHorizontalSlider({
   title,
   dark = false,
   bgClass = "bg-white",
-  rightSlot,
+  bottomSlot,
   children,
 }: AutoHorizontalSliderProps) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -54,20 +54,20 @@ export default function AutoHorizontalSlider({
 
   return (
     <section
-      className={`py-14 sm:py-16 ${bgClass}`}
+      className={`py-8 sm:py-12 ${bgClass}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={() => setPaused(true)}
       onTouchEnd={() => setPaused(false)}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-4 mb-8">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ff7000]">
+        <div className="relative flex items-center justify-center mb-5">
+          <div className="text-center">
+            <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#ff7000]">
               {eyebrow}
             </span>
             <h2
-              className={`text-2xl sm:text-4xl font-bold mt-1.5 ${
+              className={`text-xl sm:text-2xl font-bold mt-1 ${
                 dark ? "text-white" : "text-neutral-900"
               }`}
             >
@@ -75,34 +75,31 @@ export default function AutoHorizontalSlider({
             </h2>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
-            {rightSlot}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => slideBy("left")}
-                aria-label={`Previous ${title}`}
-                className={`w-8 h-8 rounded-full border flex items-center justify-center transition cursor-pointer ${
-                  dark
-                    ? "border-white/25 bg-white/10 hover:bg-[#ff7000] hover:border-[#ff7000] text-white"
-                    : "border-[#d7cfc8] bg-white hover:border-[#ff7000] hover:text-[#ff7000] text-neutral-800"
-                }`}
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => slideBy("right")}
-                aria-label={`Next ${title}`}
-                className={`w-8 h-8 rounded-full border flex items-center justify-center transition cursor-pointer ${
-                  dark
-                    ? "border-white/25 bg-white/10 hover:bg-[#ff7000] hover:border-[#ff7000] text-white"
-                    : "border-[#d7cfc8] bg-white hover:border-[#ff7000] hover:text-[#ff7000] text-neutral-800"
-                }`}
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
+          <div className="hidden sm:flex items-center gap-2 absolute right-0">
+            <button
+              type="button"
+              onClick={() => slideBy("left")}
+              aria-label={`Previous ${title}`}
+              className={`w-8 h-8 rounded-full border flex items-center justify-center transition cursor-pointer ${
+                dark
+                  ? "border-[#ff7000]/50 bg-white/10 hover:bg-[#ff7000] hover:border-[#ff7000] text-white"
+                  : "border-[#ff7000]/40 bg-white hover:bg-[#ff7000] hover:text-white text-[#ff7000]"
+              }`}
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => slideBy("right")}
+              aria-label={`Next ${title}`}
+              className={`w-8 h-8 rounded-full border flex items-center justify-center transition cursor-pointer ${
+                dark
+                  ? "border-[#ff7000]/50 bg-white/10 hover:bg-[#ff7000] hover:border-[#ff7000] text-white"
+                  : "border-[#ff7000]/40 bg-white hover:bg-[#ff7000] hover:text-white text-[#ff7000]"
+              }`}
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
 
@@ -112,6 +109,8 @@ export default function AutoHorizontalSlider({
         >
           {children}
         </div>
+
+        {bottomSlot && <div className="mt-6 flex justify-center">{bottomSlot}</div>}
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import { CONTACT_INFO, PLACES } from "@/data/seedData";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#fff5eb] text-neutral-800 border-t border-orange-100">
+    <footer className="bg-[#fff5eb] text-neutral-800 border-t-2 border-[#ff7000]/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         {/* Brand */}
         <div>
@@ -102,14 +102,14 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="bg-[#222222] text-neutral-300 py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div className="bg-[#ff7000] text-white py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium">
           <p>© 2026 Live In Luxury. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <Link href="/about-us" className="hover:text-[#ff7000] transition">
+            <Link href="/about-us" className="hover:underline transition">
               About
             </Link>
-            <Link href="/contact-us" className="hover:text-[#ff7000] transition">
+            <Link href="/contact-us" className="hover:underline transition">
               Support
             </Link>
           </div>

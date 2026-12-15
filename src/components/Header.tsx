@@ -34,7 +34,19 @@ export default function Header() {
   const isVillaDetail = pathname.startsWith("/rooms/");
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white border-b border-neutral-200/80 shadow-xs">
+    <header className="sticky top-0 z-50 w-full bg-white border-b border-orange-100 shadow-xs">
+      {/* Signature Orange Announcement Bar (single slim line) */}
+      <div className="bg-[#ff7000] text-white text-[10px] sm:text-xs font-medium py-1 px-3 text-center whitespace-nowrap truncate">
+        <span className="hidden sm:inline">✨ Handpicked Luxury Pool Villas • </span>
+        Book Direct:{" "}
+        <a
+          href={`tel:${CONTACT_INFO.phonePrimary.replace(/\s+/g, "")}`}
+          className="underline font-bold"
+        >
+          {CONTACT_INFO.phonePrimary}
+        </a>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-20 flex items-center justify-between gap-4">
         {/* Brand */}
         <Link
@@ -58,8 +70,8 @@ export default function Header() {
                 href={tab.href}
                 className={`group flex flex-col items-center gap-1 py-2 border-b-2 transition-all ${
                   isActive
-                    ? "border-neutral-900 text-neutral-900"
-                    : "border-transparent text-neutral-500 hover:text-neutral-900 hover:border-neutral-300"
+                    ? "border-[#ff7000] text-[#ff7000]"
+                    : "border-transparent text-neutral-500 hover:text-[#ff7000] hover:border-[#ff7000]/40"
                 }`}
               >
                 <Icon className="w-5 h-5" />
@@ -73,7 +85,7 @@ export default function Header() {
         <div className="hidden md:flex items-center gap-3">
           <Link
             href="/list-your-property"
-            className="px-4 py-2 rounded-full text-sm font-semibold text-neutral-800 hover:bg-neutral-100 transition whitespace-nowrap"
+            className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#ff7000] hover:bg-[#e66500] text-white transition whitespace-nowrap shadow-xs"
           >
             List your property
           </Link>
@@ -83,7 +95,7 @@ export default function Header() {
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label="Account and Contact Menu"
-              className="flex items-center gap-2.5 pl-3 pr-2 py-1.5 rounded-full border border-neutral-300 bg-white hover:shadow-md transition cursor-pointer"
+              className="flex items-center gap-2.5 pl-3 pr-2 py-1.5 rounded-full border border-[#ff7000]/40 bg-[#fff5eb] hover:shadow-md transition cursor-pointer"
             >
               <Menu className="w-4 h-4 text-neutral-700" />
               <UserCircle2 className="w-7 h-7 text-[#ff7000]" />
@@ -177,8 +189,8 @@ export default function Header() {
                 href={tab.href}
                 className={`shrink-0 flex flex-col items-center gap-0.5 py-1.5 border-b-2 transition-all ${
                   isActive
-                    ? "border-neutral-900 text-neutral-900"
-                    : "border-transparent text-neutral-500 hover:text-neutral-900"
+                    ? "border-[#ff7000] text-[#ff7000]"
+                    : "border-transparent text-neutral-500 hover:text-[#ff7000]"
                 }`}
               >
                 <Icon className="w-4 h-4" />

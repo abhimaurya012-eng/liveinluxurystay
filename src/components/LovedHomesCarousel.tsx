@@ -47,7 +47,7 @@ export default function LovedHomesCarousel() {
 
   return (
     <section
-      className="py-12 sm:py-16 bg-white"
+      className="py-8 sm:py-10 bg-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={() => setPaused(true)}
@@ -55,13 +55,13 @@ export default function LovedHomesCarousel() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Row */}
-        <div className="flex items-center justify-between gap-4 mb-6">
+        <div className="flex items-center justify-between gap-4 mb-4">
           <Link
             href="/rooms"
             className="group inline-flex items-center gap-2 text-xl sm:text-2xl font-bold text-neutral-900 hover:text-[#ff7000] transition"
           >
             <span>Most Loved Homes in Maharashtra</span>
-            <span className="w-7 h-7 rounded-full bg-neutral-100 group-hover:bg-[#ff7000] group-hover:text-white flex items-center justify-center transition">
+            <span className="w-7 h-7 rounded-full bg-[#fff5eb] text-[#ff7000] group-hover:bg-[#ff7000] group-hover:text-white flex items-center justify-center transition">
               <ArrowRight className="w-4 h-4" />
             </span>
           </Link>
@@ -72,7 +72,7 @@ export default function LovedHomesCarousel() {
               type="button"
               onClick={() => slideBy("left")}
               aria-label="Previous Villas"
-              className="w-8 h-8 rounded-full border border-neutral-300 bg-white hover:border-neutral-900 text-neutral-800 flex items-center justify-center transition cursor-pointer"
+              className="w-8 h-8 rounded-full border border-[#ff7000]/40 bg-white hover:bg-[#ff7000] hover:text-white text-[#ff7000] flex items-center justify-center transition cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -80,7 +80,7 @@ export default function LovedHomesCarousel() {
               type="button"
               onClick={() => slideBy("right")}
               aria-label="Next Villas"
-              className="w-8 h-8 rounded-full border border-neutral-300 bg-white hover:border-neutral-900 text-neutral-800 flex items-center justify-center transition cursor-pointer"
+              className="w-8 h-8 rounded-full border border-[#ff7000]/40 bg-white hover:bg-[#ff7000] hover:text-white text-[#ff7000] flex items-center justify-center transition cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -107,7 +107,7 @@ export default function LovedHomesCarousel() {
                     alt={villa.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
-                  <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/95 text-neutral-900 text-[11px] font-semibold shadow-sm">
+                  <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[#ff7000] text-white text-[11px] font-semibold shadow-sm">
                     Guest favourite
                   </span>
                   <button

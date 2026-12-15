@@ -53,11 +53,11 @@ export default function HomePage() {
       {/* 4. Discover Our Villas — Per-Location Single-Row Sliders */}
       <section className="py-7 sm:py-10 bg-[#faf7f2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-5">
-            <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff7000]">
+          <div className="text-center mb-5 sm:mb-7">
+            <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#ff7000]">
               Handpicked Stays
             </span>
-            <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 mt-1">
+            <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-900 mt-1 sm:mt-1.5">
               Discover Our Villas
             </h2>
           </div>

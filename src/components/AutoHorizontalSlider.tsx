@@ -61,13 +61,13 @@ export default function AutoHorizontalSlider({
       onTouchEnd={() => setPaused(false)}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative flex items-center justify-center mb-5">
+        <div className="relative flex items-center justify-center mb-5 sm:mb-7">
           <div className="text-center">
-            <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#ff7000]">
+            <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#ff7000]">
               {eyebrow}
             </span>
             <h2
-              className={`text-xl sm:text-2xl font-bold mt-1 ${
+              className={`text-xl sm:text-3xl lg:text-4xl font-extrabold mt-1 sm:mt-1.5 ${
                 dark ? "text-white" : "text-neutral-900"
               }`}
             >

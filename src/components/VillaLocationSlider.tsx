@@ -8,8 +8,10 @@ import {
   Users,
   BedDouble,
   Bath,
+  MapPin,
 } from "lucide-react";
 import type { Villa } from "@/data/seedData";
+import WishlistHeartButton from "@/components/WishlistHeartButton";
 
 interface VillaLocationSliderProps {
   locationName: string;
@@ -34,14 +36,19 @@ function VillaCard({ villa }: { villa: Villa }) {
   };
 
   return (
-    <div className="group shrink-0 w-[82%] sm:w-[46%] lg:w-[31.5%] snap-start bg-white rounded-2xl overflow-hidden border border-neutral-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+    <div className="group shrink-0 w-[82%] sm:w-[46%] lg:w-[31.5%] snap-start bg-white rounded-2xl overflow-hidden border border-[#e6ddd3] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col">
       {/* Image with Manual Inner Slider */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-neutral-100">
+      <div className="relative aspect-[5/4] overflow-hidden bg-neutral-100">
+        <WishlistHeartButton slug={villa.slug} />
+        <span className="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 rounded-full bg-white/95 text-neutral-900 text-[11px] font-semibold flex items-center gap-1 shadow-xs">
+          <MapPin className="w-3 h-3 text-[#ff7000]" />
+          {villa.location}
+        </span>
         <Link href={`/rooms/${villa.slug}`} className="block w-full h-full">
           <img
             src={villa.images[imgIdx]}
             alt={`${villa.name} ${imgIdx + 1}`}
-            className="w-full h-full object-cover transition duration-300"
+            className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
           />
         </Link>
 
@@ -63,23 +70,28 @@ function VillaCard({ villa }: { villa: Villa }) {
             >
               <ChevronRight className="w-4 h-4" />
             </button>
+            <span className="absolute bottom-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full bg-black/60 text-white text-[10px] font-semibold">
+              {imgIdx + 1}/{total}
+            </span>
           </>
         )}
       </div>
 
-      {/* Exact Live Card Body */}
+      {/* Card Body (matches /rooms page card) */}
       <Link href={`/rooms/${villa.slug}`} className="p-4 flex-1 flex flex-col justify-between">
         <div>
-          <h4 className="text-base sm:text-lg font-bold text-neutral-900 group-hover:text-[#ff7000] transition line-clamp-2 min-h-[44px] leading-snug">
+          <h4 className="text-base sm:text-lg font-bold text-neutral-900 group-hover:text-[#ff7000] transition line-clamp-2 leading-snug">
             {villa.name}
           </h4>
-          <p className="text-xs sm:text-sm text-neutral-500 mt-1">{villa.location}</p>
+          <p className="text-xs text-neutral-500 mt-1 line-clamp-2">
+            {villa.description}
+          </p>
 
-          <p className="mt-2 text-sm sm:text-base font-bold text-neutral-900">
+          <p className="mt-2.5 text-sm sm:text-base font-bold text-neutral-900">
             From <span className="text-[#ff7000]">₹{villa.price.toLocaleString("en-IN")}</span>{" "}
             <span className="font-normal text-neutral-600 text-xs sm:text-sm">/ night</span>
           </p>
-          <p className="text-[11px] text-neutral-500 mt-0.5">per night + taxes</p>
+          <p className="text-[11px] text-neutral-500">per night + taxes</p>
         </div>
 
         {/* Bottom 3 Cream Stat Boxes (Centered & Zero-Overflow) */}

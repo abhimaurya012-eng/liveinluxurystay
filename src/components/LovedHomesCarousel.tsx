@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Heart, Star, ArrowRight } from "lucide-react";
 import { VILLAS } from "@/data/seedData";
+import { useWishlist } from "@/lib/wishlist";
 
 export default function LovedHomesCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
-  const [liked, setLiked] = useState<Record<string, boolean>>({});
+  const { isSaved, toggle } = useWishlist();
 
   const slideBy = (direction: "left" | "right") => {
     const el = trackRef.current;
@@ -42,7 +43,7 @@ export default function LovedHomesCarousel() {
   const toggleLike = (e: React.MouseEvent, slug: string) => {
     e.preventDefault();
     e.stopPropagation();
-    setLiked((prev) => ({ ...prev, [slug]: !prev[slug] }));
+    toggle(slug);
   };
 
   return (
@@ -60,7 +61,7 @@ export default function LovedHomesCarousel() {
             href="/rooms"
             className="group inline-flex items-center gap-2 text-xl sm:text-2xl font-bold text-neutral-900 hover:text-[#ff7000] transition"
           >
-            <span>Most Loved Homes in Maharashtra</span>
+            <span>Most Booked Villas</span>
             <span className="w-7 h-7 rounded-full bg-[#fff5eb] text-[#ff7000] group-hover:bg-[#ff7000] group-hover:text-white flex items-center justify-center transition">
               <ArrowRight className="w-4 h-4" />
             </span>
@@ -93,7 +94,7 @@ export default function LovedHomesCarousel() {
           className="flex gap-4 sm:gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {VILLAS.map((villa) => {
-            const isLiked = !!liked[villa.slug];
+            const isLiked = isSaved(villa.slug);
             return (
               <Link
                 key={villa.slug}

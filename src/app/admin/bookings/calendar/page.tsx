@@ -38,12 +38,12 @@ export default function AdminBookingCalendarPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-slate-900">Booking Calendar</h1>
           <p className="text-xs text-slate-500">Visual monthly availability across villas</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between sm:justify-end gap-2">
           <button
             type="button"
             onClick={prevMonth}
@@ -64,8 +64,9 @@ export default function AdminBookingCalendarPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-        <div className="grid grid-cols-7 bg-slate-50 border-b border-slate-200 text-center text-[11px] font-bold uppercase text-slate-500 py-2.5">
+      <div className="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+        <div className="min-w-[640px]">
+          <div className="grid grid-cols-7 bg-slate-50 border-b border-slate-200 text-center text-[11px] font-bold uppercase text-slate-500 py-2.5">
           {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
             <div key={d}>{d}</div>
           ))}
@@ -107,6 +108,7 @@ export default function AdminBookingCalendarPage() {
               </div>
             );
           })}
+        </div>
         </div>
       </div>
     </div>

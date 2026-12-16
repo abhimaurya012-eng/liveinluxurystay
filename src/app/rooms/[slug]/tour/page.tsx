@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { VILLAS, getVillaTourSections } from "@/data/seedData";
+import { getVillaBySlug } from "@/lib/adminStore";
 import VillaTourClient from "@/components/VillaTourClient";
 
 interface TourPageProps {
@@ -13,7 +14,7 @@ export async function generateStaticParams() {
 
 async function TourContent({ params }: TourPageProps) {
   const { slug } = await params;
-  const villa = VILLAS.find((v) => v.slug === slug);
+  const villa = await getVillaBySlug(slug);
 
   if (!villa) {
     notFound();

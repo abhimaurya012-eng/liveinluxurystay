@@ -82,23 +82,27 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* KPI Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {stats.map((s) => {
           const Icon = s.icon;
           return (
             <Link
               key={s.label}
               href={s.href}
-              className="bg-white rounded-xl border border-slate-200 p-5 flex items-center gap-4 hover:shadow-md transition"
+              className="bg-white rounded-xl border border-slate-200 p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4 hover:shadow-md transition"
             >
               <div
-                className={`w-12 h-12 rounded-xl ${s.color} text-white flex items-center justify-center shrink-0`}
+                className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl ${s.color} text-white flex items-center justify-center shrink-0`}
               >
-                <Icon className="w-6 h-6" />
+                <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <div>
-                <p className="text-xs font-medium text-slate-500">{s.label}</p>
-                <p className="text-xl font-bold text-slate-900 mt-0.5">{s.value}</p>
+              <div className="min-w-0">
+                <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">
+                  {s.label}
+                </p>
+                <p className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5 truncate">
+                  {s.value}
+                </p>
                 {s.sub && <p className="text-[11px] text-amber-600 font-medium">{s.sub}</p>}
               </div>
             </Link>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Play, X } from "lucide-react";
+import { X } from "lucide-react";
 import AutoHorizontalSlider from "@/components/AutoHorizontalSlider";
 import { REEL_VIDEOS } from "@/data/seedData";
 
@@ -52,19 +52,6 @@ export default function VideoCarousel() {
               preload="metadata"
               className="w-full h-full object-cover pointer-events-none"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/25 pointer-events-none" />
-
-            <div className="pointer-events-none absolute top-3 left-3 right-3">
-              <span className="inline-block px-3 py-1 rounded-full bg-black/60 text-white text-xs font-medium backdrop-blur-sm">
-                {vid.title}
-              </span>
-            </div>
-
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <span className="w-11 h-11 rounded-full bg-[#ff7000]/90 group-hover:scale-110 text-white flex items-center justify-center shadow-lg transition">
-                <Play className="w-5 h-5 fill-white ml-0.5" />
-              </span>
-            </div>
           </button>
         ))}
       </AutoHorizontalSlider>

@@ -1,4 +1,6 @@
 import { VILLAS, PLACES, type Villa } from "@/data/seedData";
+import { connectDB } from "@/lib/mongodb";
+import Room from "@/models/Room";
 
 export interface BookingRecord {
   _id: string;
@@ -27,6 +29,7 @@ export interface InquiryRecord {
 }
 
 interface AdminMemoryStore {
+  seedCount: number;
   rooms: Villa[];
   bookings: BookingRecord[];
   inquiries: InquiryRecord[];
@@ -121,14 +124,32 @@ const initialAmenities = [
 ];
 
 export function getAdminStore(): AdminMemoryStore {
+  const totalSeedImages = VILLAS.reduce((sum, v) => sum + v.images.length, 0);
   if (!global.adminMemoryStore) {
     global.adminMemoryStore = {
+      seedCount: totalSeedImages,
       rooms: [...VILLAS],
       bookings: [...initialBookings],
       inquiries: [...initialInquiries],
       amenities: [...initialAmenities],
       places: [...PLACES],
     };
+  } else if (global.adminMemoryStore.seedCount !== totalSeedImages) {
+    global.adminMemoryStore.rooms = [...VILLAS];
+    global.adminMemoryStore.seedCount = totalSeedImages;
   }
   return global.adminMemoryStore;
+}
+
+export async function getVillaBySlug(slug: string): Promise<Villa | undefined> {
+  try {
+    const conn = await connectDB();
+    if (conn) {
+      const doc = await Room.findOne({ slug }).lean();
+      if (doc) return doc as unknown as Villa;
+    }
+  } catch {
+    // fallback to memory/seed
+  }
+  return getAdminStore().rooms.find((v) => v.slug === slug);
 }

@@ -34,7 +34,7 @@ export default function AdminBookingReportsPage() {
         <p className="text-xs text-slate-500">Revenue and reservation summary</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         <div className="bg-white rounded-xl border border-slate-200 p-5">
           <p className="text-xs text-slate-500">Confirmed Revenue</p>
           <p className="text-2xl font-extrabold text-[#ff7000] mt-1">
@@ -59,7 +59,8 @@ export default function AdminBookingReportsPage() {
         <div className="px-5 py-4 border-b border-slate-200">
           <h2 className="text-sm font-bold text-slate-900">Villa-wise Performance</h2>
         </div>
-        <table className="w-full text-left text-xs">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
           <thead className="bg-slate-50 text-slate-500 uppercase border-b border-slate-200">
             <tr>
               <th className="px-4 py-3">Villa</th>
@@ -82,6 +83,7 @@ export default function AdminBookingReportsPage() {
             })}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

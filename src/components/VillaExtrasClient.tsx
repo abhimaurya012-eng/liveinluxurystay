@@ -10,7 +10,6 @@ import {
   Images,
   X,
   ChevronDown,
-  MessageCircle,
   Phone,
   ArrowLeft,
   LogIn,
@@ -22,6 +21,7 @@ import {
   CalendarX2,
 } from "lucide-react";
 import { CONTACT_INFO } from "@/data/seedData";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 export function VillaBackButton() {
   const router = useRouter();
@@ -70,9 +70,9 @@ export function VillaFloatingIcons({ villaName }: { villaName: string }) {
         rel="noopener noreferrer"
         aria-label="WhatsApp"
         title="Chat on WhatsApp"
-        className="w-9 h-9 rounded-full bg-white/95 hover:bg-green-600 text-green-600 hover:text-white shadow-md backdrop-blur-xs flex items-center justify-center transition"
+        className="w-9 h-9 rounded-full bg-white/95 hover:bg-[#25D366] text-[#25D366] hover:text-white shadow-md backdrop-blur-xs flex items-center justify-center transition"
       >
-        <MessageCircle className="w-4 h-4" />
+        <WhatsAppIcon className="w-4 h-4" />
       </a>
       <a
         href={`tel:${CONTACT_INFO.phonePrimary.replace(/\s+/g, "")}`}
@@ -131,7 +131,7 @@ export function VillaActionBar({
             href={pdfFile}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg border border-[#ff7000] text-[#ff7000] hover:bg-[#ff7000] hover:text-white text-xs font-semibold transition whitespace-nowrap"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg bg-[#ff7000] hover:bg-[#e66500] text-white text-xs font-bold shadow-md shadow-[#ff7000]/25 transition whitespace-nowrap"
           >
             <FileDown className="w-4 h-4 shrink-0" />
             Download Brochure
@@ -141,7 +141,7 @@ export function VillaActionBar({
           <button
             type="button"
             onClick={() => setVideoOpen(true)}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg border border-[#ff7000] text-[#ff7000] hover:bg-[#ff7000] hover:text-white text-xs font-semibold transition cursor-pointer whitespace-nowrap"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg bg-[#ff7000] hover:bg-[#e66500] text-white text-xs font-bold shadow-md shadow-[#ff7000]/25 transition cursor-pointer whitespace-nowrap"
           >
             <Play className="w-4 h-4 shrink-0" />
             Watch Video

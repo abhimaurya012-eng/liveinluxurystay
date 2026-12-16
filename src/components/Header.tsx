@@ -7,16 +7,18 @@ import {
   Phone,
   Menu,
   X,
-  MessageCircle,
   Home,
   Mountain,
   Trees,
   Waves,
   Compass,
-  Image as ImageIcon,
   UserCircle2,
+  ShoppingBag,
 } from "lucide-react";
 import { CONTACT_INFO } from "@/data/seedData";
+import { useWishlist } from "@/lib/wishlist";
+import WishlistDrawer from "@/components/WishlistDrawer";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 const CATEGORY_TABS = [
   { label: "All Villas", href: "/rooms", icon: Home },
@@ -24,46 +26,62 @@ const CATEGORY_TABS = [
   { label: "Karjat", href: "/rooms?location=karjat", icon: Trees },
   { label: "Alibaug", href: "/rooms?location=alibaug", icon: Waves },
   { label: "Pawna", href: "/rooms?location=pawna", icon: Compass },
-  { label: "Gallery", href: "/galleries", icon: ImageIcon },
 ];
 
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [wishlistOpen, setWishlistOpen] = useState(false);
+  const { count: wishlistCount } = useWishlist();
   const isVillaDetail = pathname.startsWith("/rooms/");
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-orange-100 shadow-xs">
       {/* Signature Orange Announcement Bar (single slim line) */}
-      <div className="bg-[#ff7000] text-white text-[10px] sm:text-xs font-medium py-1 px-3 text-center whitespace-nowrap truncate">
-        <span className="hidden sm:inline">✨ Handpicked Luxury Pool Villas • </span>
-        Book Direct:{" "}
-        <a
-          href={`tel:${CONTACT_INFO.phonePrimary.replace(/\s+/g, "")}`}
-          className="underline font-bold"
-        >
-          {CONTACT_INFO.phonePrimary}
-        </a>
+      <div className="bg-[#ff7000] text-white text-[10px] sm:text-xs font-semibold py-1 px-3 text-center whitespace-nowrap truncate tracking-wide">
+        Not Just a Stay. An Experience Worth Remembering
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-20 flex items-center justify-between gap-4">
-        {/* Brand */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-4 relative">
+        {/* Mobile Left: Burger Menu */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-label="Toggle Menu"
+          className="md:hidden p-2 rounded-full border border-neutral-200 text-neutral-800 hover:border-[#ff7000] transition cursor-pointer shrink-0"
+        >
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+
+        {/* Brand (Centered on mobile, Left on desktop) */}
         <Link
           href="/"
-          className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#ff7000] whitespace-nowrap"
+          className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#ff7000] whitespace-nowrap md:static absolute left-1/2 -translate-x-1/2 md:translate-x-0"
         >
           Live In Luxury
         </Link>
+
+        {/* Mobile Right: Shopping-Bag Wishlist Icon */}
+        <button
+          type="button"
+          onClick={() => setWishlistOpen(true)}
+          aria-label="Open Wishlist"
+          className="md:hidden relative p-2 rounded-full border border-neutral-200 text-neutral-800 hover:border-[#ff7000] hover:text-[#ff7000] transition cursor-pointer shrink-0"
+        >
+          <ShoppingBag className="w-5 h-5" />
+          {wishlistCount > 0 && (
+            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#ff7000] text-white text-[10px] font-bold flex items-center justify-center shadow-xs">
+              {wishlistCount}
+            </span>
+          )}
+        </button>
 
         {/* Center Airbnb-style Icon Tabs */}
         <nav className="hidden lg:flex items-center gap-7">
           {CATEGORY_TABS.map((tab) => {
             const Icon = tab.icon;
-            const isActive =
-              tab.href === "/galleries"
-                ? pathname === "/galleries"
-                : pathname === "/" && tab.label === "All Villas";
+            const isActive = pathname === "/" && tab.label === "All Villas";
             return (
               <Link
                 key={tab.label}
@@ -81,8 +99,23 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Right Host + Menu Pill */}
+        {/* Right Host + Wishlist + Menu Pill */}
         <div className="hidden md:flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setWishlistOpen(true)}
+            aria-label="Open Wishlist"
+            title="Saved Villas Wishlist"
+            className="relative p-2.5 rounded-full border border-[#ff7000]/40 bg-[#fff5eb] text-[#ff7000] hover:bg-[#ff7000] hover:text-white transition cursor-pointer"
+          >
+            <ShoppingBag className="w-4 h-4" />
+            {wishlistCount > 0 && (
+              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#ff7000] text-white text-[10px] font-bold flex items-center justify-center border border-white">
+                {wishlistCount}
+              </span>
+            )}
+          </button>
+
           <Link
             href="/list-your-property"
             className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#ff7000] hover:bg-[#e66500] text-white transition whitespace-nowrap shadow-xs"
@@ -119,7 +152,7 @@ export default function Header() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-neutral-800 hover:bg-orange-50 hover:text-[#ff7000] transition"
                 >
-                  <MessageCircle className="w-4 h-4 text-green-600" />
+                  <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                   WhatsApp Concierge
                 </a>
                 <div className="my-1.5 border-t border-neutral-100" />
@@ -129,13 +162,6 @@ export default function Header() {
                   className="block px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-50"
                 >
                   All Villas
-                </Link>
-                <Link
-                  href="/galleries"
-                  onClick={() => setMenuOpen(false)}
-                  className="block px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-50"
-                >
-                  Gallery
                 </Link>
                 <Link
                   href="/about-us"
@@ -162,27 +188,14 @@ export default function Header() {
             )}
           </div>
         </div>
-
-        {/* Mobile Toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Toggle Menu"
-          className="md:hidden p-2 rounded-full border border-neutral-300 text-neutral-800"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
       </div>
 
-      {/* Mobile Horizontal Scrollable Icon + Label Tabs (hidden when mobile menu is open or on villa detail page) */}
-      {!mobileOpen && !isVillaDetail && (
+      {/* Mobile Horizontal Scrollable Icon + Label Tabs (hidden for now) */}
+      {/* {!mobileOpen && !isVillaDetail && (
         <div className="lg:hidden border-t border-neutral-100 px-4 flex items-center gap-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {CATEGORY_TABS.map((tab) => {
             const Icon = tab.icon;
-            const isActive =
-              tab.href === "/galleries"
-                ? pathname === "/galleries"
-                : pathname === "/" && tab.label === "All Villas";
+            const isActive = pathname === "/" && tab.label === "All Villas";
             return (
               <Link
                 key={tab.label}
@@ -199,7 +212,7 @@ export default function Header() {
             );
           })}
         </div>
-      )}
+      )} */}
 
       {/* Mobile Menu */}
       {mobileOpen && (
@@ -253,6 +266,8 @@ export default function Header() {
           </div>
         </div>
       )}
+
+      <WishlistDrawer open={wishlistOpen} onClose={() => setWishlistOpen(false)} />
     </header>
   );
 }

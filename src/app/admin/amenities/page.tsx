@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Trash2, CheckCircle2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
+import { getAmenityEmoji } from "@/lib/amenityEmoji";
 
 const INITIAL = [
   "Private Swimming Pool",
@@ -51,21 +52,26 @@ export default function AdminAmenitiesPage() {
       </form>
 
       <div className="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100">
-        {items.map((item, idx) => (
-          <div key={`${item}-${idx}`} className="px-4 py-3 flex items-center justify-between text-xs">
-            <span className="flex items-center gap-2 font-medium text-slate-800">
-              <CheckCircle2 className="w-4 h-4 text-[#ff7000]" />
-              {item}
-            </span>
-            <button
-              type="button"
-              onClick={() => setItems((prev) => prev.filter((_, i) => i !== idx))}
-              className="text-red-500 hover:text-red-700 cursor-pointer"
-            >
-              <Trash2 className="w-4 h-4" />
-            </button>
-          </div>
-        ))}
+        {items.map((item, idx) => {
+          const emoji = getAmenityEmoji(item);
+          return (
+            <div key={`${item}-${idx}`} className="px-4 py-3 flex items-center justify-between text-xs">
+              <span className="flex items-center gap-2.5 font-medium text-slate-800">
+                <span className="w-7 h-7 rounded-lg bg-[#fff5eb] flex items-center justify-center text-sm shrink-0">
+                  {emoji || "✨"}
+                </span>
+                {item}
+              </span>
+              <button
+                type="button"
+                onClick={() => setItems((prev) => prev.filter((_, i) => i !== idx))}
+                className="text-red-500 hover:text-red-700 cursor-pointer"
+              >
+                <Trash2 className="w-4 h-4" />
+              </button>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

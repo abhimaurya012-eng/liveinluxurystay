@@ -67,6 +67,34 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [checkingAuth, setCheckingAuth] = useState(true);
 
   const isLoginPage = pathname === "/admin/login";
+  const isVillaEditorPage =
+    pathname === "/admin/rooms/create" ||
+    (pathname.startsWith("/admin/rooms/") && pathname !== "/admin/rooms");
+
+  const mobilePageTitle =
+    pathname === "/admin"
+      ? "Dashboard"
+      : pathname === "/admin/rooms"
+      ? "Villas / Rooms"
+      : pathname === "/admin/rooms/create"
+      ? "Create Villa"
+      : pathname.startsWith("/admin/rooms/")
+      ? "Edit Villa"
+      : pathname === "/admin/bookings"
+      ? "Bookings"
+      : pathname === "/admin/bookings/calendar"
+      ? "Calendar"
+      : pathname === "/admin/bookings/reports"
+      ? "Reports"
+      : pathname === "/admin/inquiries"
+      ? "Inquiries"
+      : pathname === "/admin/places"
+      ? "Locations"
+      : pathname === "/admin/amenities"
+      ? "Amenities"
+      : pathname === "/admin/content"
+      ? "Gallery & Reviews"
+      : "Admin";
 
   useEffect(() => {
     if (isLoginPage) {
@@ -228,15 +256,19 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       {/* Main Content Wrapper */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Admin Header */}
-        <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
-          <div className="flex items-center gap-3">
+        <header className="h-14 sm:h-16 bg-white border-b border-slate-200 px-3 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-30">
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600"
+              className="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600 active:bg-slate-100 shrink-0"
+              aria-label="Open menu"
             >
               <Menu className="w-5 h-5" />
             </button>
+            <span className="sm:hidden text-sm font-bold text-slate-900 truncate">
+              {mobilePageTitle}
+            </span>
             <div className="text-xs text-slate-500 hidden sm:flex items-center gap-1.5">
               <Link href="/admin" className="hover:text-[#206bc4] font-medium">
                 Admin
@@ -269,7 +301,51 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto">{children}</main>
+        <main
+          className={`flex-1 p-3 sm:p-6 max-w-7xl w-full mx-auto ${
+            isVillaEditorPage ? "pb-24 lg:pb-6" : "pb-20 lg:pb-6"
+          }`}
+        >
+          {children}
+        </main>
+
+        {/* Mobile Bottom Quick-Nav Bar (hidden on Villa Create/Edit which has its own sticky Save bar) */}
+        {!isVillaEditorPage && (
+          <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+            {[
+              { label: "Home", href: "/admin", icon: LayoutDashboard },
+              { label: "Villas", href: "/admin/rooms", icon: BedDouble },
+              { label: "Bookings", href: "/admin/bookings", icon: CalendarCheck },
+              { label: "Inquiries", href: "/admin/inquiries", icon: Mail },
+            ].map((tab) => {
+              const Icon = tab.icon;
+              const active =
+                tab.href === "/admin"
+                  ? pathname === "/admin"
+                  : pathname.startsWith(tab.href);
+              return (
+                <Link
+                  key={tab.href}
+                  href={tab.href}
+                  className={`flex flex-col items-center justify-center gap-0.5 px-3 py-1 rounded-lg text-[10px] font-semibold transition ${
+                    active ? "text-[#206bc4]" : "text-slate-500"
+                  }`}
+                >
+                  <Icon className="w-5 h-5" />
+                  <span>{tab.label}</span>
+                </Link>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              className="flex flex-col items-center justify-center gap-0.5 px-3 py-1 rounded-lg text-[10px] font-semibold text-slate-500 cursor-pointer"
+            >
+              <Menu className="w-5 h-5" />
+              <span>More</span>
+            </button>
+          </nav>
+        )}
       </div>
     </div>
   );

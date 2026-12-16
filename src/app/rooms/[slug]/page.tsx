@@ -4,12 +4,12 @@ import Link from "next/link";
 import {
   BedDouble,
   Users,
-  Maximize2,
   MapPin,
-  CheckCircle2,
   Images,
 } from "lucide-react";
 import { VILLAS, getVillaTourSections } from "@/data/seedData";
+import { getVillaBySlug } from "@/lib/adminStore";
+import { getAmenityEmoji } from "@/lib/amenityEmoji";
 import BookingForm from "@/components/BookingForm";
 import {
   VillaActionBar,
@@ -30,7 +30,7 @@ export async function generateStaticParams() {
 
 async function RoomContent({ params }: RoomDetailProps) {
   const { slug } = await params;
-  const villa = VILLAS.find((v) => v.slug === slug);
+  const villa = await getVillaBySlug(slug);
 
   if (!villa) {
     notFound();
@@ -105,11 +105,6 @@ async function RoomContent({ params }: RoomDetailProps) {
               <Users className="w-3.5 h-3.5 text-[#ff7000]" />
               Up to {villa.maxAdults} Guests
             </span>
-            <span className="text-neutral-300">•</span>
-            <span className="inline-flex items-center gap-1">
-              <Maximize2 className="w-3.5 h-3.5 text-[#ff7000]" />
-              {villa.size.toLocaleString("en-IN")} sq.ft
-            </span>
           </div>
         </div>
 
@@ -140,15 +135,22 @@ async function RoomContent({ params }: RoomDetailProps) {
                 Amenities ({villa.amenities.length})
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {villa.amenities.map((amenity) => (
-                  <div
-                    key={amenity}
-                    className="flex items-center gap-2.5 p-3 rounded-xl bg-neutral-50 border border-neutral-100 text-sm text-neutral-800"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-[#ff7000] shrink-0" />
-                    {amenity}
-                  </div>
-                ))}
+                {villa.amenities.map((amenity) => {
+                  const emoji = getAmenityEmoji(amenity);
+                  return (
+                    <div
+                      key={amenity}
+                      className="flex items-center gap-3 p-3 rounded-xl bg-white border border-[#e6ddd3]/80 shadow-2xs text-sm font-medium text-neutral-800"
+                    >
+                      {emoji && (
+                        <span className="w-8 h-8 rounded-lg bg-[#fff5eb] flex items-center justify-center text-base shrink-0">
+                          {emoji}
+                        </span>
+                      )}
+                      <span>{amenity}</span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 

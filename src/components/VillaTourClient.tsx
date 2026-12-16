@@ -14,8 +14,17 @@ export default function VillaTourClient({ villa, sections }: VillaTourClientProp
   const [liked, setLiked] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+  const [orientations, setOrientations] = useState<Record<string, "portrait" | "landscape">>({});
 
   const allImages = sections.flatMap((s) => s.images);
+
+  const handleImgLoad = (src: string, e: React.SyntheticEvent<HTMLImageElement>) => {
+    const { naturalWidth, naturalHeight } = e.currentTarget;
+    if (!naturalWidth || !naturalHeight) return;
+    const type: "portrait" | "landscape" =
+      naturalHeight > naturalWidth * 1.05 ? "portrait" : "landscape";
+    setOrientations((prev) => (prev[src] === type ? prev : { ...prev, [src]: type }));
+  };
 
   const scrollToSection = (idx: number) => {
     setActiveIdx(idx);
@@ -27,10 +36,9 @@ export default function VillaTourClient({ villa, sections }: VillaTourClientProp
 
   const handleShare = async () => {
     if (navigator.share) {
-      await navigator.share({
-        title: `${villa.name} — Villa Tour`,
-        url: window.location.href,
-      }).catch(() => {});
+      await navigator
+        .share({ title: `${villa.name} — Villa Tour`, url: window.location.href })
+        .catch(() => {});
     } else {
       await navigator.clipboard.writeText(window.location.href).catch(() => {});
       alert("Villa Tour link copied!");
@@ -46,55 +54,61 @@ export default function VillaTourClient({ villa, sections }: VillaTourClientProp
   };
 
   return (
-    <div className="min-h-screen bg-white pb-24">
-      {/* Sticky Top Bar */}
-      <header className="sticky top-0 z-40 bg-white border-b border-neutral-100">
-        <div className="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
+    <div className="min-h-screen bg-white pb-28">
+      {/* Sticky Minimal Top Bar */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-neutral-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <Link
             href={`/rooms/${villa.slug}`}
             aria-label="Back to Villa"
-            className="w-9 h-9 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-800 transition"
+            className="w-9 h-9 rounded-full border border-neutral-200 hover:border-neutral-900 flex items-center justify-center text-neutral-800 transition"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-4 h-4" />
           </Link>
 
-          <h1 className="text-base font-bold text-neutral-900">Villa Tour</h1>
+          <span className="text-sm font-bold text-neutral-900 lg:hidden">Villa Tour</span>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={handleShare}
-              aria-label="Share"
-              className="w-9 h-9 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-800 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-800 hover:text-[#ff7000] cursor-pointer"
             >
               <Share2 className="w-4 h-4" />
+              <span className="hidden sm:inline underline">Share</span>
             </button>
             <button
               type="button"
               onClick={() => setLiked((v) => !v)}
-              aria-label="Save Villa"
-              className="w-9 h-9 rounded-full hover:bg-neutral-100 flex items-center justify-center cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-800 hover:text-[#ff7000] cursor-pointer"
             >
               <Heart
-                className={`w-5 h-5 transition ${
+                className={`w-4 h-4 transition ${
                   liked ? "fill-[#ff7000] text-[#ff7000]" : "text-neutral-800"
                 }`}
               />
+              <span className="hidden sm:inline underline">Save</span>
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Horizontal Scrollable Room Thumbnail Strip */}
-        <div className="max-w-4xl mx-auto px-4 py-3 flex items-start gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+        {/* Top Overview: Villa Tour Thumbnail Grid (Desktop grid / Mobile scroll) */}
+        <h1 className="hidden lg:block text-2xl sm:text-3xl font-bold text-neutral-900 mb-5">
+          Villa Tour
+        </h1>
+
+        <div className="flex lg:grid lg:grid-cols-7 gap-3 overflow-x-auto lg:overflow-visible pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {sections.map((sec, idx) => (
             <button
               key={`${sec.title}-${idx}`}
               type="button"
               onClick={() => scrollToSection(idx)}
-              className="shrink-0 flex flex-col items-start text-left group cursor-pointer w-20"
+              className="shrink-0 w-24 lg:w-auto flex flex-col items-start text-left group cursor-pointer"
             >
               <div
-                className={`w-20 h-16 rounded-xl overflow-hidden border-2 transition ${
+                className={`w-full aspect-[4/3] rounded-xl overflow-hidden border-2 transition ${
                   activeIdx === idx
                     ? "border-neutral-900 shadow-xs"
                     : "border-transparent opacity-85 group-hover:opacity-100"
@@ -107,7 +121,7 @@ export default function VillaTourClient({ villa, sections }: VillaTourClientProp
                 />
               </div>
               <span
-                className={`mt-1.5 text-[11px] leading-tight line-clamp-1 ${
+                className={`mt-1.5 text-xs leading-tight line-clamp-1 ${
                   activeIdx === idx
                     ? "font-bold text-neutral-900"
                     : "font-medium text-neutral-600"
@@ -118,47 +132,55 @@ export default function VillaTourClient({ villa, sections }: VillaTourClientProp
             </button>
           ))}
         </div>
-      </header>
 
-      {/* Room-by-Room Photo Sections */}
-      <div className="max-w-4xl mx-auto px-4 pt-6 space-y-10">
-        {sections.map((sec, sIdx) => (
-          <section
-            key={`${sec.title}-${sIdx}`}
-            id={`tour-section-${sIdx}`}
-            className="scroll-mt-40"
-          >
-            <h2 className="text-xl sm:text-2xl font-bold text-neutral-900">
-              {sec.title}
-            </h2>
-            {sec.subtitle && (
-              <p className="text-xs sm:text-sm text-neutral-500 mt-1">{sec.subtitle}</p>
-            )}
+        {/* Room-by-Room Sections (Sticky Left Title + Orientation-Aware Right Bento Grid) */}
+        <div className="mt-8 sm:mt-12 space-y-14">
+          {sections.map((sec, sIdx) => (
+            <section
+              key={`${sec.title}-${sIdx}`}
+              id={`tour-section-${sIdx}`}
+              className="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start"
+            >
+              {/* Left Sticky Room Title */}
+              <div className="lg:col-span-4 lg:sticky lg:top-20">
+                <h2 className="text-xl sm:text-2xl font-bold text-neutral-900">
+                  {sec.title}
+                </h2>
+              </div>
 
-            {/* Alternating 1-wide + 2-column Airbnb Collage Grid */}
-            <div className="mt-4 grid grid-cols-2 gap-2">
-              {sec.images.map((img, i) => {
-                const isWide = i % 3 === 0;
-                return (
-                  <button
-                    key={`${img}-${i}`}
-                    type="button"
-                    onClick={() => setLightboxImg(img)}
-                    className={`relative overflow-hidden rounded-xl bg-neutral-100 cursor-pointer group ${
-                      isWide ? "col-span-2 aspect-[16/10]" : "aspect-square"
-                    }`}
-                  >
-                    <img
-                      src={img}
-                      alt={`${sec.title} ${i + 1}`}
-                      className="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        ))}
+              {/* Right Orientation-Aware Bento Photo Grid */}
+              <div className="lg:col-span-8 grid grid-cols-2 grid-flow-dense gap-2.5">
+                {sec.images.map((img, i) => {
+                  const orient = orientations[img];
+                  const isPortrait = orient === "portrait";
+                  const isWide = !isPortrait && i % 3 === 0;
+
+                  return (
+                    <button
+                      key={`${img}-${i}`}
+                      type="button"
+                      onClick={() => setLightboxImg(img)}
+                      className={`relative w-full overflow-hidden rounded-xl bg-neutral-100 cursor-pointer group ${
+                        isPortrait
+                          ? "row-span-2 h-full min-h-[260px] sm:min-h-[320px]"
+                          : isWide
+                          ? "col-span-2 aspect-[16/10]"
+                          : "aspect-[4/3]"
+                      }`}
+                    >
+                      <img
+                        src={img}
+                        alt={`${sec.title} ${i + 1}`}
+                        onLoad={(e) => handleImgLoad(img, e)}
+                        className="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
 
       {/* Floating Bottom Check Availability Pill */}
